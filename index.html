@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>To: Tiba ❤️</title>
+    <style>
+        body { background: #000; margin: 0; overflow: hidden; font-family: sans-serif; cursor: pointer; }
+        
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+
+        #lyrics-container {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; text-align: center; z-index: 1000;
+        }
+
+        .lyric-line {
+            font-size: 1.3rem; font-weight: bold; color: #fff;
+            text-shadow: 0 0 10px #ea80b0; display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* حاوية القلب مع حركة النبض */
+        #heart-box {
+            position: relative; 
+            width: 100%; 
+            height: 100vh;
+            animation: pulseBeat 1.4s infinite ease-in-out; /* حركة النبض هنا */
+        }
+
+        @keyframes pulseBeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-word {
+            position: absolute; color: #ea80b0; font-size: 1.1rem; 
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4); 
+            opacity: 0.6; white-space: nowrap; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay">
+    <h1 style="color: #ea80b0; font-size: 2.5rem;">To: Tiba ❤️</h1>
+    <p>اضغط للبدء 🎵</p>
+</div>
+
+<div id="lyrics-container"></div>
+<div id="heart-box"></div>
+
+<audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById('bg-music');
+    const overlay = document.getElementById('overlay');
+    
+    const lyricsData = [
+        "بيك اني مجنون 💙", "وحبي بكبر كون 🌎", "بس ياريت لو الله يهديك 🙏",
+        "كون ارتبط بيك 💍", "ما لحظة اخليك 💖", "محلاها للموت لو ايدي بيديك ✨",
+        "وأعدني لو للموت تبقالي صورة وصوت 📸", "خل عمري كله يفوت المهم وياك 🙌",
+        "لو عندي عشر قلوب أتركها بيك تذوب ❤️", "ماضن عمر محسوب عمري بلياك ⌛️", "قلب عالورقه انرسـم ✍️❤️"
+    ];
+
+    overlay.onclick = function() {
+        audio.play();
+        overlay.style.display = 'none';
+        
+        const container = document.getElementById('lyrics-container');
+        lyricsData.forEach((text, i) => {
+            const div = document.createElement('div');
+            div.className = 'lyric-line';
+            div.textContent = text;
+            container.appendChild(div);
+        });
+
+        const lines = document.querySelectorAll('.lyric-line');
+        let current = 0;
+
+        setTimeout(() => {
+            const showLine = () => {
+                lines.forEach(l => l.style.display = 'none');
+                lines[current].style.display = 'block';
+                current = (current + 1) % lines.length;
+            };
+            showLine();
+            setInterval(showLine, 3200);
+        }, 2000); 
+
+        const heartBox = document.getElementById('heart-box');
+        const totalWords = 40; 
+        for (let i = 0; i < totalWords; i++) {
+            const t = (i / totalWords) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            
+            const span = document.createElement('span');
+            span.className = 'heart-word';
+            span.textContent = "I love you Tiba";
+            
+            span.style.left = (window.innerWidth / 2 + x * 17) + 'px'; 
+            span.style.top = (window.innerHeight / 2 + y * 17) + 'px';
+            heartBox.appendChild(span);
+        }
+    };
+</script>
+</body>
+</html>
